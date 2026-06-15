@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Het Poshiya — Motion Design Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0908; --surface:#141110; --line:#26211C;
+    --text:#F2EDE4; --muted:#8A8276; --accent:#E8B04B; --accent-dim:#7A5C24;
+    --display:'Bricolage Grotesque',sans-serif; --body:'Inter',sans-serif; --mono:'Space Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+    padding:22px 28px;mix-blend-mode:difference}
+  .brand{font-family:var(--display);font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+  .brand span{color:var(--accent)}
+  nav .mono a{color:#fff}
+
+  /* HERO */
+  header{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:120px 0 80px}
+  .eyebrow{margin-bottom:30px}
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,7.5vw,6.2rem);line-height:.96;letter-spacing:-.025em;max-width:14ch}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lede{margin-top:34px;max-width:46ch;font-size:clamp(1rem,1.6vw,1.2rem);color:#cabfb0}
+  .cta-row{margin-top:46px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
+    padding:15px 26px;border-radius:2px;transition:.25s}
+  .btn-primary{background:var(--accent);color:#16120A;font-weight:700}
+  .btn-primary:hover{background:#f3c061;transform:translateY(-2px)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .scrolldot{position:absolute;bottom:34px;left:28px}
+
+  /* SECTION HEAD */
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:22px;margin-bottom:50px;gap:20px;flex-wrap:wrap}
+  .sec-head h2{font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,3vw,2.1rem);letter-spacing:-.02em}
+
+  /* PLAYER */
+  .player-shell{position:relative;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#000;aspect-ratio:16/9}
+  .player-shell iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .player-cap{display:flex;justify-content:space-between;margin-top:14px}
+
+  /* WORK GRID */
+  .work{margin-top:96px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+  .card{background:var(--surface);padding:34px 30px 30px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;transition:.3s;position:relative}
+  .card:hover{background:#1b1714}
+  .card .slate{display:flex;gap:14px;align-items:center;margin-bottom:auto}
+  .card .num{font-family:var(--mono);font-weight:700;color:var(--accent);font-size:.8rem}
+  .card .cat{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .card h3{font-family:var(--display);font-weight:800;font-size:1.7rem;letter-spacing:-.02em;margin:30px 0 8px}
+  .card p{color:#a99e8f;font-size:.92rem;max-width:30ch}
+  .card .spec{margin-top:18px;display:flex;gap:18px}
+  .card .spec span{font-family:var(--mono);font-size:.68rem;color:var(--muted);letter-spacing:.08em}
+  .card .corner{position:absolute;top:30px;right:30px;width:8px;height:8px;border-top:1px solid var(--accent-dim);border-right:1px solid var(--accent-dim);opacity:0;transition:.3s}
+  .card:hover .corner{opacity:1}
+
+  /* RANGE STRIP */
+  .range{margin-top:96px;border-top:1px solid var(--line);padding-top:46px}
+  .range p{font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,3vw,2rem);letter-spacing:-.02em;max-width:24ch;line-height:1.18}
+  .range p em{font-style:normal;color:var(--accent)}
+
+  /* CONTACT */
+  footer{margin-top:120px;border-top:1px solid var(--line);padding:80px 0 60px}
+  .foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-end}
+  .foot-grid h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.025em;line-height:1}
+  .foot-grid h2 a{border-bottom:2px solid var(--accent-dim);transition:.25s}
+  .foot-grid h2 a:hover{border-color:var(--accent);color:var(--accent)}
+  .foot-meta{text-align:right}
+  .foot-meta .mono{display:block;margin-top:8px}
+  .copy{margin-top:60px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:720px){
+    .grid{grid-template-columns:1fr}
+    h1{font-size:clamp(2.4rem,11vw,3.4rem)}
+    .foot-meta{text-align:left}
+    nav .mono{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">HET POSHIYA<span>.</span></div>
+  <div class="mono"><a href="#contact">Start a project →</a></div>
+</nav>
+
+<header class="wrap">
+  <div class="eyebrow mono">Motion Design Studio · Melbourne</div>
+  <h1>Premium product films, <em>directed with AI.</em></h1>
+  <p class="lede">Cinematic 10–15 second films that make a product impossible to scroll past — engineered for paid social, storefronts, and launches. Five categories, one studio.</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#contact">Start a project</a>
+    <a class="btn btn-ghost" href="#work">Watch the reel</a>
+  </div>
+  <div class="scrolldot mono">↓ Scroll</div>
+</header>
+
+<section class="wrap" id="work">
+  <div class="sec-head reveal">
+    <h2>The Reel</h2>
+    <div class="mono">2026 · Selected work</div>
+  </div>
+
+  <div class="player-shell reveal">
+    <iframe src="https://www.youtube.com/embed/videoseries?list=PLHNPV1PzKuKN7nx5YLO5Vmc1aPtw8ozF4&rel=0" title="Motion reel" allow="accelerated-encoder; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <div class="player-cap reveal">
+    <span class="mono">▶ Full reel — 5 films</span>
+    <span class="mono">Generated · Directed · Scored</span>
+  </div>
+
+  <div class="work">
+    <div class="grid">
+      <article class="card reveal">
+        <div class="slate"><span class="num">01</span><span class="cat">Beauty-Tech</span></div>
+        <span class="corner"></span>
+        <div>
+          <h3>Red Mask</h3>
+          <p>LED therapy mask. Chrome detonation, neon-red light, hard-stop reveal.</p>
+          <div class="spec"><span>0:10</span><span>9:16</span><span>Hyper-motion</span></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="slate"><span class="num">02</span><span class="cat">Luxury</span></div>
+        <span class="corner"></span>
+        <div>
+          <h3>The Assembly</h3>
+          <p>A timepiece builds itself from forty floating parts in champagne gold.</p>
+          <div class="spec"><span>0:10</span><span>9:16</span><span>Cinematic</span></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="slate"><span class="num">03</span><span class="cat">Beverage</span></div>
+        <span class="corner"></span>
+        <div>
+          <h3>Flavor Storm</h3>
+          <p>Three flavors, three colorways, one storm of juice and fizz.</p>
+          <div class="spec"><span>0:15</span><span>9:16</span><span>Multi-SKU</span></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="slate"><span class="num">04</span><span class="cat">Automotive</span></div>
+        <span class="corner"></span>
+        <div>
+          <h3>Obsidian GT</h3>
+          <p>A concept car revealed angle by angle through sweeping light.</p>
+          <div class="spec"><span>0:10</span><span>16:9</span><span>Launch film</span></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="slate"><span class="num">05</span><span class="cat">Fragrance</span></div>
+        <span class="corner"></span>
+        <div>
+          <h3>Aura</h3>
+          <p>Stillness. Warm light, frosted glass, a single drifting petal.</p>
+          <div class="spec"><span>0:10</span><span>9:16</span><span>Calm luxury</span></div>
+        </div>
+      </article>
+      <article class="card reveal" style="justify-content:center">
+        <div>
+          <div class="mono" style="color:var(--accent);margin-bottom:14px">Your product →</div>
+          <h3 style="margin-top:0">Next.</h3>
+          <p>Send a product, a link, or a rough idea. Get a film back.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="range reveal">
+    <p>Beauty-tech to automotive. Detonation to stillness. <em>One studio that handles your whole shelf.</em></p>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="mono reveal" style="margin-bottom:24px">Start a project</div>
+        <h2 class="reveal">Let's make<br>something<br>that <a href="mailto:you@youremail.com">sells →</a></h2>
+      </div>
+      <div class="foot-meta reveal">
+        <span class="mono">Het Poshiya</span>
+        <span class="mono">Motion Design · Melbourne</span>
+        <span class="mono" style="color:var(--accent)">you@youremail.com</span>
+      </div>
+    </div>
+    <div class="copy">
+      <span class="mono">© 2026 Het Poshiya</span>
+      <span class="mono">Generated · Directed · Scored in-house</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3*60)+'ms';io.observe(el)});
+</script>
+</body>
+</html>
